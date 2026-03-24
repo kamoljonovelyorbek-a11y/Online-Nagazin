@@ -3,7 +3,7 @@ import { useAppStore, useTranslation } from '@/store';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from '@/components/ui/dialog';
 import { Button, Input, Label } from '@/components/ui';
 import { useLogin, useRegister } from '@workspace/api-client-react';
-import { Phone, Lock, User } from 'lucide-react';
+import { Phone, Lock, User, Eye, EyeOff } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 
 export function AuthModal() {
@@ -15,6 +15,7 @@ export function AuthModal() {
   const [phone, setPhone] = useState('+998');
   const [password, setPassword] = useState('');
   const [name, setName] = useState('');
+  const [showPassword, setShowPassword] = useState(false);
 
   const loginMutation = useLogin({
     mutation: {
@@ -91,8 +92,18 @@ export function AuthModal() {
           <div className="space-y-2">
             <Label>{t('password')}</Label>
             <Input 
-              type="password" 
-              icon={<Lock className="w-4 h-4" />} 
+              type={showPassword ? "text" : "password"}
+              icon={<Lock className="w-4 h-4" />}
+              rightIcon={
+                <button
+                  type="button"
+                  onClick={() => setShowPassword(prev => !prev)}
+                  className="text-muted-foreground hover:text-foreground transition-colors p-0.5"
+                  tabIndex={-1}
+                >
+                  {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+                </button>
+              }
               placeholder="••••••••" 
               value={password} 
               onChange={(e) => setPassword(e.target.value)} 
