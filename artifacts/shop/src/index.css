@@ -34,66 +34,70 @@
   --animate-slide-up: slideUp 0.4s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
+/* LIGHT MODE — Uzum Market uslubida qizil/to'q sariq */
 :root {
-  --background: 210 20% 98%;
-  --foreground: 222 47% 11%;
-  
-  --card: 0 0% 100%;
-  --card-foreground: 222 47% 11%;
-  
-  --popover: 0 0% 100%;
-  --popover-foreground: 222 47% 11%;
-  
-  --primary: 221 83% 53%; /* Vivid Blue */
-  --primary-foreground: 210 40% 98%;
-  
-  --secondary: 210 40% 96%;
-  --secondary-foreground: 222 47% 11%;
-  
-  --muted: 210 40% 96%;
-  --muted-foreground: 215.4 16.3% 46.9%;
-  
-  --accent: 262 83% 58%; /* Purple accent */
-  --accent-foreground: 210 40% 98%;
-  
-  --destructive: 0 84.2% 60.2%;
-  --destructive-foreground: 210 40% 98%;
+  --background: 0 0% 97%;
+  --foreground: 0 0% 10%;
 
-  --border: 214.3 31.8% 91.4%;
-  --input: 214.3 31.8% 91.4%;
-  --ring: 221 83% 53%;
+  --card: 0 0% 100%;
+  --card-foreground: 0 0% 10%;
+
+  --popover: 0 0% 100%;
+  --popover-foreground: 0 0% 10%;
+
+  /* Uzum Market qizil — primary */
+  --primary: 4 86% 52%;
+  --primary-foreground: 0 0% 100%;
+
+  --secondary: 0 0% 94%;
+  --secondary-foreground: 0 0% 10%;
+
+  --muted: 0 0% 94%;
+  --muted-foreground: 0 0% 46%;
+
+  /* To'q sariq — accent */
+  --accent: 32 98% 50%;
+  --accent-foreground: 0 0% 100%;
+
+  --destructive: 0 84% 60%;
+  --destructive-foreground: 0 0% 98%;
+
+  --border: 0 0% 89%;
+  --input: 0 0% 89%;
+  --ring: 4 86% 52%;
 
   --radius: 0.75rem;
 }
 
+/* DARK MODE */
 .dark {
-  --background: 222 47% 11%; /* Deep Navy */
-  --foreground: 210 40% 98%;
-  
-  --card: 222 47% 13%; /* Slightly lighter navy */
-  --card-foreground: 210 40% 98%;
-  
-  --popover: 222 47% 13%;
-  --popover-foreground: 210 40% 98%;
-  
-  --primary: 217 91% 60%; /* Brighter blue for dark mode */
-  --primary-foreground: 222 47% 11%;
-  
-  --secondary: 217.2 32.6% 17.5%;
-  --secondary-foreground: 210 40% 98%;
-  
-  --muted: 217.2 32.6% 17.5%;
-  --muted-foreground: 215 20.2% 65.1%;
-  
-  --accent: 262 83% 65%;
-  --accent-foreground: 210 40% 98%;
-  
-  --destructive: 0 62.8% 30.6%;
-  --destructive-foreground: 210 40% 98%;
-  
-  --border: 217.2 32.6% 17.5%;
-  --input: 217.2 32.6% 17.5%;
-  --ring: 224.3 76.3% 48%;
+  --background: 220 15% 10%;
+  --foreground: 0 0% 96%;
+
+  --card: 220 15% 13%;
+  --card-foreground: 0 0% 96%;
+
+  --popover: 220 15% 13%;
+  --popover-foreground: 0 0% 96%;
+
+  --primary: 4 86% 58%;
+  --primary-foreground: 0 0% 100%;
+
+  --secondary: 220 15% 18%;
+  --secondary-foreground: 0 0% 96%;
+
+  --muted: 220 15% 18%;
+  --muted-foreground: 220 10% 56%;
+
+  --accent: 32 98% 54%;
+  --accent-foreground: 0 0% 100%;
+
+  --destructive: 0 62% 38%;
+  --destructive-foreground: 0 0% 96%;
+
+  --border: 220 15% 20%;
+  --input: 220 15% 20%;
+  --ring: 4 86% 52%;
 }
 
 @layer base {
@@ -128,10 +132,23 @@
   to { opacity: 1; transform: translateY(0); }
 }
 
+@keyframes flyToCart {
+  0% { transform: scale(1); opacity: 1; }
+  60% { transform: scale(0.5); opacity: 0.7; }
+  100% { transform: scale(0.1); opacity: 0; }
+}
+
 .glass-panel {
-  @apply bg-background/80 backdrop-blur-xl border border-border/50 shadow-lg;
+  @apply bg-background/90 backdrop-blur-xl border border-border/50 shadow-sm;
 }
 
 .hover-card-effect {
-  @apply transition-all duration-300 hover:shadow-xl hover:shadow-primary/5 hover:-translate-y-1 hover:border-primary/20;
+  @apply transition-all duration-300 hover:shadow-lg hover:shadow-primary/8 hover:-translate-y-0.5 hover:border-primary/20;
+}
+
+/* Bottom navigation padding on mobile */
+@media (max-width: 768px) {
+  .has-bottom-nav {
+    padding-bottom: 72px;
+  }
 }

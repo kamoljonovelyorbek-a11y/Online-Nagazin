@@ -17,6 +17,8 @@ import NotFound from "@/pages/not-found";
 
 // Components
 import { Navbar } from "@/components/shared/Navbar";
+import { CategoryNav } from "@/components/shared/CategoryNav";
+import { BottomNav } from "@/components/shared/BottomNav";
 import { Footer } from "@/components/shared/Footer";
 import { AuthModal } from "@/components/shared/AuthModal";
 import { CartDrawer } from "@/components/shared/CartDrawer";
@@ -35,13 +37,15 @@ function PublicLayout({ children }: { children: React.ReactNode }) {
   return (
     <div className="min-h-screen flex flex-col w-full relative">
       <Navbar />
-      <main className="flex-1 w-full relative z-0">
+      <CategoryNav />
+      <main className="flex-1 w-full relative z-0 pb-16 md:pb-0">
         {children}
       </main>
       <Footer />
       <AuthModal />
       <CartDrawer />
       <CartAnimation />
+      <BottomNav />
     </div>
   );
 }
@@ -53,7 +57,7 @@ function Router() {
       <Route path="/admin/products" component={() => <AdminLayout><AdminProducts /></AdminLayout>} />
       <Route path="/admin/orders" component={() => <AdminLayout><AdminOrders /></AdminLayout>} />
       <Route path="/admin/users" component={() => <AdminLayout><AdminUsers /></AdminLayout>} />
-      
+
       <Route path="/">
         <PublicLayout><Home /></PublicLayout>
       </Route>
@@ -66,7 +70,7 @@ function Router() {
       <Route path="/checkout">
         <PublicLayout><Checkout /></PublicLayout>
       </Route>
-      
+
       <Route>
         <PublicLayout><NotFound /></PublicLayout>
       </Route>

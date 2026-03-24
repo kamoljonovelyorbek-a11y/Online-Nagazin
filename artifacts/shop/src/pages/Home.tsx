@@ -2,10 +2,20 @@ import React from 'react';
 import { useGetProducts, useGetCategories } from '@workspace/api-client-react';
 import { useTranslation } from '@/store';
 import { ProductCard } from '@/components/shared/ProductCard';
+import { BannerSlider } from '@/components/shared/BannerSlider';
+import { FlashSale } from '@/components/shared/FlashSale';
 import { Button } from '@/components/ui';
 import { Link } from 'wouter';
-import { ArrowRight, Zap, Shield, CreditCard } from 'lucide-react';
+import { Zap, Shield, CreditCard, ArrowRight, Smartphone, Laptop, Tv, Refrigerator, Tablet } from 'lucide-react';
 import { motion } from 'framer-motion';
+
+const CAT_ICONS = [
+  { icon: Smartphone, bg: 'bg-red-100 dark:bg-red-900/30', text: 'text-red-600 dark:text-red-400' },
+  { icon: Laptop,     bg: 'bg-blue-100 dark:bg-blue-900/30', text: 'text-blue-600 dark:text-blue-400' },
+  { icon: Tv,         bg: 'bg-purple-100 dark:bg-purple-900/30', text: 'text-purple-600 dark:text-purple-400' },
+  { icon: Refrigerator, bg: 'bg-green-100 dark:bg-green-900/30', text: 'text-green-600 dark:text-green-400' },
+  { icon: Tablet,     bg: 'bg-orange-100 dark:bg-orange-900/30', text: 'text-orange-600 dark:text-orange-400' },
+];
 
 export default function Home() {
   const { t, tField } = useTranslation();
@@ -13,56 +23,29 @@ export default function Home() {
   const { data: categories, isLoading: loadingCats } = useGetCategories();
 
   return (
-    <div className="w-full">
-      {/* HERO SECTION */}
-      <section className="relative pt-10 pb-20 md:pt-20 md:pb-32 overflow-hidden">
-        <div className="absolute inset-0 -z-10">
-          <img src={`${import.meta.env.BASE_URL}images/hero-bg.png`} alt="Hero Background" className="w-full h-full object-cover opacity-90 dark:opacity-50" />
-          <div className="absolute inset-0 bg-gradient-to-b from-background/10 via-background/60 to-background" />
-        </div>
-        
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          <div className="max-w-3xl">
-            <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }}>
-              <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-primary/10 text-primary font-bold text-sm mb-6 border border-primary/20 backdrop-blur-md">
-                <Zap className="w-4 h-4" fill="currentColor" /> Yangi mavsum 2025
-              </div>
-              <h1 className="text-5xl sm:text-6xl md:text-7xl font-display font-extrabold text-foreground leading-[1.1] mb-6">
-                Orzuingizdagi <br/>
-                <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-accent">Texnikalar</span> olami
-              </h1>
-              <p className="text-lg md:text-xl text-muted-foreground mb-10 max-w-xl leading-relaxed">
-                Eng so'nggi texnikalar, smartfonlar va gadjetlarni 20% gacha bo'lib to'lash imkoniyati bilan xarid qiling.
-              </p>
-              
-              <div className="flex flex-col sm:flex-row gap-4">
-                <Link href="/products">
-                  <Button variant="gradient" size="lg" className="w-full sm:w-auto group">
-                    Katalogni ko'rish
-                    <ArrowRight className="w-5 h-5 ml-2 transition-transform group-hover:translate-x-1" />
-                  </Button>
-                </Link>
-              </div>
-            </motion.div>
-          </div>
-        </div>
+    <div className="w-full pb-6">
+      {/* BANNER SLIDER */}
+      <section className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 pt-4 pb-2">
+        <BannerSlider />
       </section>
 
-      {/* FEATURES */}
-      <section className="py-12 bg-card border-y border-border/50">
+      {/* FEATURES STRIP */}
+      <section className="bg-card border-y border-border/50 py-3 my-4">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 divide-y md:divide-y-0 md:divide-x divide-border/50">
+          <div className="flex flex-col sm:flex-row items-center justify-around gap-3 sm:gap-0 divide-y sm:divide-y-0 sm:divide-x divide-border/50">
             {[
-              { icon: Zap, title: "Tez yetkazib berish", desc: "O'zbekiston bo'ylab 24 soat ichida" },
-              { icon: CreditCard, title: "Qulay to'lov", desc: "6-12 oylik muddatli to'lov imkoniyati" },
-              { icon: Shield, title: "Rasmiy kafolat", desc: "Barcha mahsulotlar uchun 1 yillik kafolat" }
+              { icon: Zap, title: "Tez yetkazib berish", desc: "24 soat ichida" },
+              { icon: CreditCard, title: "Qulay to'lov", desc: "6-12 oylik muddatli" },
+              { icon: Shield, title: "Rasmiy kafolat", desc: "1 yillik kafolat" }
             ].map((f, i) => (
-              <div key={i} className="flex flex-col items-center text-center p-6 sm:p-2">
-                <div className="w-16 h-16 rounded-2xl bg-primary/10 text-primary flex items-center justify-center mb-6">
-                  <f.icon className="w-8 h-8" />
+              <div key={i} className="flex items-center gap-3 px-6 py-2 w-full sm:w-auto justify-center sm:justify-start">
+                <div className="w-10 h-10 rounded-xl bg-primary/10 text-primary flex items-center justify-center shrink-0">
+                  <f.icon className="w-5 h-5" />
                 </div>
-                <h3 className="text-xl font-bold mb-2">{f.title}</h3>
-                <p className="text-muted-foreground">{f.desc}</p>
+                <div>
+                  <div className="font-bold text-sm">{f.title}</div>
+                  <div className="text-xs text-muted-foreground">{f.desc}</div>
+                </div>
               </div>
             ))}
           </div>
@@ -70,55 +53,73 @@ export default function Home() {
       </section>
 
       {/* CATEGORIES */}
-      <section className="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-end justify-between mb-12">
-          <div>
-            <h2 className="text-3xl md:text-4xl font-display font-bold mb-3">{t('categories')}</h2>
-            <p className="text-muted-foreground">O'zingizga kerakli bo'limni tanlang</p>
-          </div>
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+        <div className="flex items-center justify-between mb-5">
+          <h2 className="text-xl md:text-2xl font-display font-bold">{t('categories')}</h2>
+          <Link href="/products">
+            <Button variant="ghost" size="sm" className="text-primary font-semibold gap-1 text-sm px-3">
+              Barchasi <ArrowRight className="w-4 h-4" />
+            </Button>
+          </Link>
         </div>
-        
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6">
-          {loadingCats ? Array(4).fill(0).map((_, i) => <div key={i} className="h-32 bg-muted animate-pulse rounded-2xl" />) 
-          : categories?.slice(0, 4).map(cat => (
-            <Link key={cat.id} href={`/products?category=${cat.id}`}>
-              <div className="group bg-card border border-border/50 rounded-3xl p-6 text-center hover-card-effect cursor-pointer flex flex-col items-center justify-center h-full aspect-video sm:aspect-auto sm:h-48">
-                {/* Fallback to simple circle if no icon */}
-                <div className="w-16 h-16 rounded-full bg-secondary text-primary flex items-center justify-center text-2xl mb-4 group-hover:scale-110 transition-transform">
-                  📦
-                </div>
-                <h3 className="font-bold text-lg group-hover:text-primary transition-colors">{tField(cat, 'name')}</h3>
-              </div>
-            </Link>
-          ))}
+
+        <div className="grid grid-cols-3 sm:grid-cols-5 gap-3">
+          {loadingCats
+            ? Array(5).fill(0).map((_, i) => <div key={i} className="h-24 bg-muted animate-pulse rounded-2xl" />)
+            : categories?.slice(0, 5).map((cat, i) => {
+                const meta = CAT_ICONS[i % CAT_ICONS.length];
+                const Icon = meta.icon;
+                return (
+                  <Link key={cat.id} href={`/products?category=${cat.id}`}>
+                    <motion.div
+                      whileHover={{ y: -4 }}
+                      className="group bg-card border border-border/50 rounded-2xl p-4 text-center cursor-pointer flex flex-col items-center justify-center gap-2 shadow-sm hover:shadow-md hover:border-primary/20 transition-all"
+                    >
+                      <div className={`w-12 h-12 rounded-2xl ${meta.bg} ${meta.text} flex items-center justify-center transition-transform group-hover:scale-110`}>
+                        <Icon className="w-6 h-6" />
+                      </div>
+                      <div className="font-semibold text-xs leading-tight text-center">{tField(cat, 'name')}</div>
+                      <div className="text-[10px] text-muted-foreground">{cat.productCount} ta</div>
+                    </motion.div>
+                  </Link>
+                );
+              })
+          }
         </div>
       </section>
 
-      {/* FEATURED PRODUCTS */}
-      <section className="py-20 bg-secondary/30">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-end justify-between mb-12">
-            <div>
-              <h2 className="text-3xl md:text-4xl font-display font-bold mb-3">Ommabop mahsulotlar</h2>
-              <p className="text-muted-foreground">Xaridorlar tomonidan eng ko'p tanlanganlar</p>
-            </div>
-            <Link href="/products">
-              <Button variant="outline" className="hidden sm:flex rounded-full px-6">Barchasini ko'rish</Button>
-            </Link>
+      {/* FLASH SALE */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2">
+        <FlashSale />
+      </section>
+
+      {/* ALL FEATURED PRODUCTS */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+        <div className="flex items-center justify-between mb-5">
+          <div>
+            <h2 className="text-xl md:text-2xl font-display font-bold">Ommabop mahsulotlar</h2>
+            <p className="text-sm text-muted-foreground">Xaridorlar eng ko'p tanlagan</p>
           </div>
-          
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {loadingProducts ? Array(8).fill(0).map((_, i) => <div key={i} className="h-[400px] bg-muted animate-pulse rounded-3xl" />)
+          <Link href="/products">
+            <Button variant="ghost" size="sm" className="hidden sm:flex text-primary font-semibold gap-1 text-sm px-3">
+              Barchasi <ArrowRight className="w-4 h-4" />
+            </Button>
+          </Link>
+        </div>
+
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
+          {loadingProducts
+            ? Array(8).fill(0).map((_, i) => <div key={i} className="h-72 bg-muted animate-pulse rounded-2xl" />)
             : productsData?.products.map(product => (
-              <ProductCard key={product.id} product={product} />
-            ))}
-          </div>
-          
-          <div className="mt-10 text-center sm:hidden">
-            <Link href="/products">
-              <Button variant="outline" className="w-full rounded-xl">Barchasini ko'rish</Button>
-            </Link>
-          </div>
+                <ProductCard key={product.id} product={product} />
+              ))
+          }
+        </div>
+
+        <div className="mt-6 text-center sm:hidden">
+          <Link href="/products">
+            <Button variant="outline" className="w-full rounded-xl">Barchasini ko'rish</Button>
+          </Link>
         </div>
       </section>
     </div>
