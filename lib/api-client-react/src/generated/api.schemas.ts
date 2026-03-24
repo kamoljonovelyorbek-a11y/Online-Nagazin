@@ -301,6 +301,7 @@ export type GetProductsParams = {
   search?: string;
   page?: number;
   limit?: number;
+  featured?: boolean;
 };
 
 export type AdminGetOrdersParams = {

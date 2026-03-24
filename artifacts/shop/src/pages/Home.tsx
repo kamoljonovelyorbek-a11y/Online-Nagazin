@@ -22,6 +22,10 @@ export default function Home() {
   const { data: productsData, isLoading: loadingProducts } = useGetProducts({ limit: 8, featured: true });
   const { data: categories, isLoading: loadingCats } = useGetCategories();
 
+  React.useEffect(() => {
+    document.title = "TechMart — Uzbekiston №1 Elektronika Do'koni";
+  }, []);
+
   return (
     <div className="w-full pb-6">
       {/* BANNER SLIDER */}

@@ -19,8 +19,13 @@ export default function Products() {
   const { data: productsData, isLoading } = useGetProducts({
     search: search || undefined,
     categoryId: categoryId || undefined,
-    limit: 20
+    limit: 40
   });
+
+  React.useEffect(() => {
+    document.title = "Barcha mahsulotlar — TechMart";
+    return () => { document.title = "TechMart — Elektronika do'koni"; };
+  }, []);
 
   return (
     <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-5 sm:py-10">

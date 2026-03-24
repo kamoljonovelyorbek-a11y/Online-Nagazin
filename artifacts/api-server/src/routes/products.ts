@@ -1,7 +1,7 @@
 import { Router, type IRouter } from "express";
 import { db } from "@workspace/db";
 import { productsTable, categoriesTable } from "@workspace/db";
-import { eq, like, and, ilike, sql } from "drizzle-orm";
+import { eq, and, ilike, or, sql, desc } from "drizzle-orm";
 import { requireAdmin } from "../middlewares/auth.js";
 
 const router: IRouter = Router();
@@ -26,9 +26,15 @@ router.get("/", async (req, res) => {
       category: categoriesTable
     }).from(productsTable).leftJoin(categoriesTable, eq(productsTable.categoryId, categoriesTable.id));
 
+    const { featured } = req.query;
     const conditions = [];
     if (categoryId) conditions.push(eq(productsTable.categoryId, Number(categoryId)));
-    if (search) conditions.push(ilike(productsTable.nameRu, `%${search}%`));
+    if (featured === "true") conditions.push(eq(productsTable.featured, true));
+    if (search) conditions.push(or(
+      ilike(productsTable.nameUz, `%${search}%`),
+      ilike(productsTable.nameRu, `%${search}%`),
+      ilike(productsTable.nameEn, `%${search}%`),
+    )!);
 
     const countQuery = db.select({ count: sql<number>`count(*)` }).from(productsTable);
     const [totalRow] = conditions.length
