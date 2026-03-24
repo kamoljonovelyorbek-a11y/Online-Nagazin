@@ -2,7 +2,7 @@ import React from 'react';
 import { Link, useLocation } from 'wouter';
 import { Home, LayoutGrid, ShoppingBag, Package, User } from 'lucide-react';
 import { useAppStore } from '@/store';
-import { useGetCart, useGetMe } from '@workspace/api-client-react';
+import { useGetCart } from '@workspace/api-client-react';
 
 export function BottomNav() {
   const [location] = useLocation();
@@ -15,7 +15,7 @@ export function BottomNav() {
     { href: '/products', icon: LayoutGrid, label: 'Katalog' },
     { href: null, icon: ShoppingBag, label: 'Savat', badge: cart?.itemCount, onClick: () => setCartDrawerOpen(true) },
     { href: '/orders', icon: Package, label: 'Buyurtmalar' },
-    { href: null, icon: User, label: 'Profil', onClick: () => !token && setAuthModalOpen(true) },
+    { href: token ? '/orders' : null, icon: User, label: 'Profil', onClick: !token ? () => setAuthModalOpen(true) : undefined },
   ];
 
   const isActive = (href: string | null) => {
