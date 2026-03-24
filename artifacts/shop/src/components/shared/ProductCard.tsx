@@ -76,8 +76,8 @@ export function ProductCard({ product, showDiscount }: ProductCardProps) {
 
   return (
     <Link href={`/products/${product.id}`}>
-      <div className="group flex flex-col h-full bg-card rounded-2xl border border-border/60 shadow-sm hover-card-effect overflow-hidden cursor-pointer">
-        <div className="relative overflow-hidden bg-secondary/40 flex items-center justify-center p-4" style={{ aspectRatio: '1/1' }}>
+      <div className="group flex flex-col h-full bg-card rounded-2xl border border-border/60 shadow-sm hover-card-effect cursor-pointer">
+        <div className="relative overflow-hidden rounded-t-2xl bg-secondary/40 flex items-center justify-center p-4" style={{ aspectRatio: '1/1' }}>
           {product.installmentAvailable && (
             <span className="absolute top-2 left-2 z-10 bg-primary/90 text-primary-foreground text-[10px] font-bold px-2 py-0.5 rounded-full backdrop-blur-sm">
               0-0-12
