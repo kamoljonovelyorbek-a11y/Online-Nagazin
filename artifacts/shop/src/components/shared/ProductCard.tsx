@@ -110,7 +110,7 @@ export function ProductCard({ product, showDiscount }: ProductCardProps) {
           <div className="mt-auto">
             {monthly && (
               <div className="text-[11px] text-accent font-bold mb-1">
-                {formatPrice(monthly)} / {t('months')}
+                {formatPrice(monthly)} / 12 {t('months')}
               </div>
             )}
             <div className="flex items-center justify-between gap-2">
