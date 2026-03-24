@@ -4,7 +4,7 @@ import { useGetCart, useCreateOrder, useGetMe } from '@workspace/api-client-reac
 import { useTranslation } from '@/store';
 import { formatPrice } from '@/lib/utils';
 import { Button, Input, Label, Card } from '@/components/ui';
-import { Phone, MapPin, CreditCard, ShoppingBag, CheckCircle2 } from 'lucide-react';
+import { Phone, MapPin, CreditCard, ShoppingBag, CheckCircle2, Truck } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 
 export default function Checkout() {
