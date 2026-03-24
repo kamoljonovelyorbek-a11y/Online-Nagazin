@@ -1,6 +1,9 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import { Link } from 'wouter';
-import { ChevronLeft, ChevronRight } from 'lucide-react';
+import {
+  ChevronLeft, ChevronRight,
+  Smartphone, Laptop, Truck, CreditCard
+} from 'lucide-react';
 
 interface Banner {
   id: number;
@@ -10,9 +13,8 @@ interface Banner {
   cta: string;
   href: string;
   bg: string;
-  img?: string;
-  textColor: string;
-  badgeColor: string;
+  Icon: React.ElementType;
+  iconBg: string;
 }
 
 const BANNERS: Banner[] = [
@@ -24,8 +26,8 @@ const BANNERS: Banner[] = [
     cta: "Batafsil",
     href: "/products",
     bg: "from-red-600 to-orange-500",
-    textColor: "text-white",
-    badgeColor: "bg-white/20 text-white",
+    Icon: Smartphone,
+    iconBg: "bg-white/15",
   },
   {
     id: 2,
@@ -35,8 +37,8 @@ const BANNERS: Banner[] = [
     cta: "Ko'rish",
     href: "/products",
     bg: "from-violet-700 to-blue-600",
-    textColor: "text-white",
-    badgeColor: "bg-white/20 text-white",
+    Icon: Laptop,
+    iconBg: "bg-white/15",
   },
   {
     id: 3,
@@ -46,8 +48,8 @@ const BANNERS: Banner[] = [
     cta: "Buyurtma",
     href: "/products",
     bg: "from-emerald-600 to-teal-500",
-    textColor: "text-white",
-    badgeColor: "bg-white/20 text-white",
+    Icon: Truck,
+    iconBg: "bg-white/15",
   },
   {
     id: 4,
@@ -57,8 +59,8 @@ const BANNERS: Banner[] = [
     cta: "Xarid qilish",
     href: "/products",
     bg: "from-blue-700 to-cyan-500",
-    textColor: "text-white",
-    badgeColor: "bg-white/20 text-white",
+    Icon: CreditCard,
+    iconBg: "bg-white/15",
   },
 ];
 
@@ -84,22 +86,21 @@ export function BannerSlider() {
   }, []);
 
   const b = BANNERS[current];
+  const BannerIcon = b.Icon;
 
   return (
     <div className="relative w-full overflow-hidden rounded-2xl shadow-lg" style={{ aspectRatio: '16/6' }}>
-      <div
-        className={`absolute inset-0 bg-gradient-to-r ${b.bg} transition-all duration-500`}
-      />
+      <div className={`absolute inset-0 bg-gradient-to-r ${b.bg} transition-all duration-500`} />
 
       <div className="relative z-10 h-full flex items-center px-8 md:px-16">
         <div className="flex-1">
-          <span className={`inline-block px-3 py-1 rounded-full text-xs font-bold mb-4 ${b.badgeColor} backdrop-blur-sm border border-white/20`}>
+          <span className="inline-block px-3 py-1 rounded-full text-xs font-bold mb-4 bg-white/20 text-white backdrop-blur-sm border border-white/20">
             {b.badge}
           </span>
-          <h2 className={`text-2xl md:text-4xl font-display font-bold ${b.textColor} mb-2 leading-tight`}>
+          <h2 className="text-2xl md:text-4xl font-display font-bold text-white mb-2 leading-tight">
             {b.title}
           </h2>
-          <p className={`text-sm md:text-base ${b.textColor} opacity-85 mb-5 max-w-xs`}>
+          <p className="text-sm md:text-base text-white/85 mb-5 max-w-xs">
             {b.subtitle}
           </p>
           <Link href={b.href}>
@@ -110,10 +111,8 @@ export function BannerSlider() {
         </div>
 
         <div className="hidden md:flex items-center justify-end w-40 lg:w-64 shrink-0">
-          <div className="w-32 h-32 lg:w-48 lg:h-48 rounded-3xl bg-white/15 flex items-center justify-center backdrop-blur-sm border border-white/20 shadow-2xl">
-            <span className="text-7xl lg:text-8xl select-none">
-              {['📱', '💻', '🚚', '💳'][b.id - 1]}
-            </span>
+          <div className={`w-32 h-32 lg:w-48 lg:h-48 rounded-3xl ${b.iconBg} flex items-center justify-center backdrop-blur-sm border border-white/20 shadow-2xl`}>
+            <BannerIcon className="w-16 h-16 lg:w-24 lg:h-24 text-white/90" strokeWidth={1.25} />
           </div>
         </div>
       </div>
