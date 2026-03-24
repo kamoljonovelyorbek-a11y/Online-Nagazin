@@ -30,21 +30,21 @@ export default function Home() {
       </section>
 
       {/* FEATURES STRIP */}
-      <section className="bg-card border-y border-border/50 py-3 my-4">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col sm:flex-row items-center justify-around gap-3 sm:gap-0 divide-y sm:divide-y-0 sm:divide-x divide-border/50">
+      <section className="bg-card border-y border-border/50 py-3 my-3">
+        <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
+          <div className="flex flex-row items-stretch justify-around divide-x divide-border/50">
             {[
-              { icon: Zap, title: "Tez yetkazib berish", desc: "24 soat ichida" },
-              { icon: CreditCard, title: "Qulay to'lov", desc: "6-12 oylik muddatli" },
-              { icon: Shield, title: "Rasmiy kafolat", desc: "1 yillik kafolat" }
+              { icon: Zap,        title: "Tez yetkazish",   desc: "24 soat ichida",      color: "text-orange-500 bg-orange-50 dark:bg-orange-900/20" },
+              { icon: CreditCard, title: "Qulay to'lov",    desc: "6–12 oylik",           color: "text-blue-500 bg-blue-50 dark:bg-blue-900/20" },
+              { icon: Shield,     title: "Kafolat",         desc: "1 yillik",             color: "text-green-600 bg-green-50 dark:bg-green-900/20" },
             ].map((f, i) => (
-              <div key={i} className="flex items-center gap-3 px-6 py-2 w-full sm:w-auto justify-center sm:justify-start">
-                <div className="w-10 h-10 rounded-xl bg-primary/10 text-primary flex items-center justify-center shrink-0">
-                  <f.icon className="w-5 h-5" />
+              <div key={i} className="flex flex-col items-center justify-center gap-1.5 px-2 py-2 flex-1 text-center">
+                <div className={`w-8 h-8 sm:w-10 sm:h-10 rounded-xl flex items-center justify-center shrink-0 ${f.color}`}>
+                  <f.icon className="w-4 h-4 sm:w-5 sm:h-5" />
                 </div>
                 <div>
-                  <div className="font-bold text-sm">{f.title}</div>
-                  <div className="text-xs text-muted-foreground">{f.desc}</div>
+                  <div className="font-bold text-[11px] sm:text-sm leading-tight">{f.title}</div>
+                  <div className="text-[10px] sm:text-xs text-muted-foreground leading-tight">{f.desc}</div>
                 </div>
               </div>
             ))}
