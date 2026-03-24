@@ -1,0 +1,117 @@
+import { Router, type IRouter } from "express";
+import { db } from "@workspace/db";
+import { productsTable, categoriesTable } from "@workspace/db";
+import { eq, like, and, ilike, sql } from "drizzle-orm";
+import { requireAdmin } from "../middlewares/auth.js";
+
+const router: IRouter = Router();
+
+function formatProduct(p: any, cat?: any) {
+  return {
+    ...p,
+    price: Number(p.price),
+    installmentRate: p.installmentRate ? Number(p.installmentRate) : null,
+    images: JSON.parse(p.images || "[]"),
+    category: cat || null,
+  };
+}
+
+router.get("/", async (req, res) => {
+  try {
+    const { categoryId, search, page = "1", limit = "12" } = req.query;
+    const offset = (Number(page) - 1) * Number(limit);
+
+    let query = db.select({
+      product: productsTable,
+      category: categoriesTable
+    }).from(productsTable).leftJoin(categoriesTable, eq(productsTable.categoryId, categoriesTable.id));
+
+    const conditions = [];
+    if (categoryId) conditions.push(eq(productsTable.categoryId, Number(categoryId)));
+    if (search) conditions.push(ilike(productsTable.nameRu, `%${search}%`));
+
+    const countQuery = db.select({ count: sql<number>`count(*)` }).from(productsTable);
+    const [totalRow] = conditions.length
+      ? await countQuery.where(and(...conditions))
+      : await countQuery;
+
+    const rows = conditions.length
+      ? await query.where(and(...conditions)).limit(Number(limit)).offset(offset)
+      : await query.limit(Number(limit)).offset(offset);
+
+    res.json({
+      products: rows.map(r => formatProduct(r.product, r.category)),
+      total: Number(totalRow.count),
+      page: Number(page),
+      limit: Number(limit),
+    });
+  } catch (err) {
+    req.log.error(err);
+    res.status(500).json({ error: "SERVER_ERROR" });
+  }
+});
+
+router.get("/:id", async (req, res) => {
+  try {
+    const id = Number(req.params.id);
+    const [row] = await db.select({
+      product: productsTable,
+      category: categoriesTable
+    }).from(productsTable)
+      .leftJoin(categoriesTable, eq(productsTable.categoryId, categoriesTable.id))
+      .where(eq(productsTable.id, id))
+      .limit(1);
+
+    if (!row) {
+      res.status(404).json({ error: "NOT_FOUND" });
+      return;
+    }
+
+    res.json(formatProduct(row.product, row.category));
+  } catch (err) {
+    req.log.error(err);
+    res.status(500).json({ error: "SERVER_ERROR" });
+  }
+});
+
+router.post("/", requireAdmin, async (req, res) => {
+  try {
+    const body = req.body;
+    const [product] = await db.insert(productsTable).values({
+      ...body,
+      images: JSON.stringify(body.images || []),
+    }).returning();
+    res.status(201).json(formatProduct(product));
+  } catch (err) {
+    req.log.error(err);
+    res.status(500).json({ error: "SERVER_ERROR" });
+  }
+});
+
+router.put("/:id", requireAdmin, async (req, res) => {
+  try {
+    const id = Number(req.params.id);
+    const body = req.body;
+    const [product] = await db.update(productsTable).set({
+      ...body,
+      images: JSON.stringify(body.images || []),
+    }).where(eq(productsTable.id, id)).returning();
+    res.json(formatProduct(product));
+  } catch (err) {
+    req.log.error(err);
+    res.status(500).json({ error: "SERVER_ERROR" });
+  }
+});
+
+router.delete("/:id", requireAdmin, async (req, res) => {
+  try {
+    const id = Number(req.params.id);
+    await db.delete(productsTable).where(eq(productsTable.id, id));
+    res.json({ success: true, message: "Product deleted" });
+  } catch (err) {
+    req.log.error(err);
+    res.status(500).json({ error: "SERVER_ERROR" });
+  }
+});
+
+export default router;

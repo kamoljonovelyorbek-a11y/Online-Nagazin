@@ -1,0 +1,19 @@
+packages:
+  "framer-motion": "For page transitions, cart flying animations, and smooth UI interactions"
+  "recharts": "For admin dashboard analytics and revenue charts"
+  "date-fns": "For formatting dates in orders and admin panel"
+  "clsx": "For conditional tailwind classes"
+  "tailwind-merge": "For merging tailwind classes safely"
+  "zustand": "For lightweight global state management (cart animation, modals)"
+
+images:
+  - path: "artifacts/shop/public/images/hero-bg.png"
+    description: "Modern abstract premium background for e-commerce hero section, deep navy and electric blue gradient mesh, subtle elegant lighting, clean corporate style"
+    aspect_ratio: "16:9"
+  - path: "artifacts/shop/public/images/logo.png"
+    description: "Minimalist modern geometric logo mark for 'Magazin' online shop, stylized letter M, deep blue color, transparent background, highly polished"
+    aspect_ratio: "1:1"
+
+notes:
+  - Assuming customFetch automatically handles Authorization header from localStorage('auth_token')
+  - Using zustand for global UI state (modals, animations) to avoid prop drilling
