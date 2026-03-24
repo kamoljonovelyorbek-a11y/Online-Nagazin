@@ -89,48 +89,48 @@ export function BannerSlider() {
   const BannerIcon = b.Icon;
 
   return (
-    <div className="relative w-full overflow-hidden rounded-2xl shadow-lg" style={{ aspectRatio: '16/6' }}>
+    <div className="relative w-full overflow-hidden rounded-2xl shadow-lg min-h-[210px] sm:min-h-0 sm:[aspect-ratio:16/6]">
       <div className={`absolute inset-0 bg-gradient-to-r ${b.bg} transition-all duration-500`} />
 
-      <div className="relative z-10 h-full flex items-center px-8 md:px-16">
+      <div className="relative z-10 h-full flex items-center px-5 sm:px-8 md:px-16 py-5 sm:py-0">
         <div className="flex-1">
-          <span className="inline-block px-3 py-1 rounded-full text-xs font-bold mb-4 bg-white/20 text-white backdrop-blur-sm border border-white/20">
+          <span className="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold mb-2 sm:mb-3 bg-white/20 text-white backdrop-blur-sm border border-white/20">
             {b.badge}
           </span>
-          <h2 className="text-2xl md:text-4xl font-display font-bold text-white mb-2 leading-tight">
+          <h2 className="text-lg sm:text-2xl md:text-4xl font-display font-bold text-white mb-1 sm:mb-2 leading-tight">
             {b.title}
           </h2>
-          <p className="text-sm md:text-base text-white/85 mb-5 max-w-xs">
+          <p className="text-xs sm:text-sm md:text-base text-white/85 mb-3 sm:mb-5 max-w-xs leading-snug">
             {b.subtitle}
           </p>
           <Link href={b.href}>
-            <button className="bg-white text-gray-900 font-bold px-6 py-2.5 rounded-full text-sm hover:bg-white/90 transition-all shadow-lg hover:shadow-xl hover:-translate-y-0.5 active:scale-95">
+            <button className="bg-white text-gray-900 font-bold px-4 sm:px-6 py-2 sm:py-2.5 rounded-full text-xs sm:text-sm hover:bg-white/90 transition-all shadow-lg hover:shadow-xl hover:-translate-y-0.5 active:scale-95">
               {b.cta} →
             </button>
           </Link>
         </div>
 
-        <div className="hidden md:flex items-center justify-end w-40 lg:w-64 shrink-0">
-          <div className={`w-32 h-32 lg:w-48 lg:h-48 rounded-3xl ${b.iconBg} flex items-center justify-center backdrop-blur-sm border border-white/20 shadow-2xl`}>
-            <BannerIcon className="w-16 h-16 lg:w-24 lg:h-24 text-white/90" strokeWidth={1.25} />
+        <div className="hidden sm:flex items-center justify-end w-32 md:w-40 lg:w-64 shrink-0">
+          <div className={`w-24 h-24 md:w-32 md:h-32 lg:w-48 lg:h-48 rounded-3xl ${b.iconBg} flex items-center justify-center backdrop-blur-sm border border-white/20 shadow-2xl`}>
+            <BannerIcon className="w-12 h-12 md:w-16 md:h-16 lg:w-24 lg:h-24 text-white/90" strokeWidth={1.25} />
           </div>
         </div>
       </div>
 
       <button
         onClick={prev}
-        className="absolute left-3 top-1/2 -translate-y-1/2 z-20 w-8 h-8 rounded-full bg-black/20 hover:bg-black/40 flex items-center justify-center text-white backdrop-blur-sm transition-all"
+        className="absolute left-2 top-1/2 -translate-y-1/2 z-20 w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-black/20 hover:bg-black/40 flex items-center justify-center text-white backdrop-blur-sm transition-all"
       >
         <ChevronLeft className="w-4 h-4" />
       </button>
       <button
         onClick={next}
-        className="absolute right-3 top-1/2 -translate-y-1/2 z-20 w-8 h-8 rounded-full bg-black/20 hover:bg-black/40 flex items-center justify-center text-white backdrop-blur-sm transition-all"
+        className="absolute right-2 top-1/2 -translate-y-1/2 z-20 w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-black/20 hover:bg-black/40 flex items-center justify-center text-white backdrop-blur-sm transition-all"
       >
         <ChevronRight className="w-4 h-4" />
       </button>
 
-      <div className="absolute bottom-3 left-1/2 -translate-x-1/2 flex gap-1.5 z-20">
+      <div className="absolute bottom-2.5 left-1/2 -translate-x-1/2 flex gap-1.5 z-20">
         {BANNERS.map((_, i) => (
           <button
             key={i}
