@@ -15,7 +15,7 @@ export function BottomNav() {
     { href: '/products', icon: LayoutGrid, label: 'Katalog' },
     { href: null, icon: ShoppingBag, label: 'Savat', badge: cart?.itemCount, onClick: () => setCartDrawerOpen(true) },
     { href: '/orders', icon: Package, label: 'Buyurtmalar' },
-    { href: token ? '/checkout' : null, icon: User, label: 'Profil', onClick: !token ? () => setAuthModalOpen(true) : undefined },
+    { href: null, icon: User, label: 'Profil', onClick: () => token ? null : setAuthModalOpen(true) },
   ];
 
   const isActive = (href: string | null) => {
