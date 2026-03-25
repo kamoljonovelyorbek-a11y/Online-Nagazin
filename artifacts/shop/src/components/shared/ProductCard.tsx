@@ -92,7 +92,7 @@ export function ProductCard({ product }: ProductCardProps) {
   return (
     <Link href={`/products/${product.id}`}>
       <div className="group flex flex-col h-full bg-card rounded-2xl border border-border/60 shadow-sm hover-card-effect cursor-pointer">
-        <div className="relative overflow-hidden rounded-t-2xl bg-secondary/40 flex items-center justify-center p-4" style={{ aspectRatio: '1/1' }}>
+        <div className="relative overflow-hidden rounded-t-2xl bg-[#f5f5f5] dark:bg-zinc-800 flex items-center justify-center" style={{ aspectRatio: '1/1' }}>
           {product.installmentAvailable && (
             <span className="absolute top-2 left-2 z-10 bg-primary/90 text-primary-foreground text-[10px] font-bold px-2 py-0.5 rounded-full">
               0-0-12
@@ -105,14 +105,14 @@ export function ProductCard({ product }: ProductCardProps) {
           )}
           <button
             onClick={toggle}
-            className="absolute top-1.5 right-1.5 z-10 w-7 h-7 rounded-full bg-background/80 backdrop-blur-sm flex items-center justify-center hover:scale-110 transition-transform"
+            className="absolute top-1.5 right-1.5 z-10 w-7 h-7 rounded-full bg-white/80 dark:bg-zinc-700/80 backdrop-blur-sm flex items-center justify-center hover:scale-110 transition-transform shadow-sm"
           >
             <Heart className={`w-3.5 h-3.5 transition-colors ${liked ? 'fill-red-500 text-red-500' : 'text-muted-foreground'}`} />
           </button>
           <img
             src={product.images[0] || `https://picsum.photos/seed/${product.id}/400`}
             alt={tField(product, 'name')}
-            className="w-full h-full object-contain transition-transform duration-500 group-hover:scale-105"
+            className="w-4/5 h-4/5 object-contain transition-transform duration-500 group-hover:scale-105 mix-blend-multiply dark:mix-blend-normal"
           />
         </div>
 
