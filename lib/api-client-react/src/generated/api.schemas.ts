@@ -92,6 +92,7 @@ export interface Product {
   descriptionRu: string;
   descriptionEn: string;
   price: number;
+  originalPrice?: number | null;
   installmentAvailable: boolean;
   installmentMonths?: number | null;
   installmentRate?: number | null;
@@ -302,6 +303,9 @@ export type GetProductsParams = {
   page?: number;
   limit?: number;
   featured?: boolean;
+  sort?: 'price_asc' | 'price_desc' | 'newest' | 'popular';
+  minPrice?: number;
+  maxPrice?: number;
 };
 
 export type AdminGetOrdersParams = {

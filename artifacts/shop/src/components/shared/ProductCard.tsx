@@ -3,14 +3,13 @@ import { Product } from '@workspace/api-client-react';
 import { useTranslation, useCartAnimation, useAppStore } from '@/store';
 import { formatPrice, calculateInstallment } from '@/lib/utils';
 import { Button } from '@/components/ui';
-import { ShoppingCart, Star } from 'lucide-react';
+import { ShoppingCart, Star, Heart } from 'lucide-react';
 import { useAddToCart } from '@workspace/api-client-react';
 import { useToast } from '@/hooks/use-toast';
 import { Link } from 'wouter';
 
 interface ProductCardProps {
   product: Product;
-  showDiscount?: boolean;
 }
 
 const DEMO_RATINGS: Record<number, { score: number; count: number }> = {};
@@ -25,14 +24,30 @@ function getDemoRating(id: number) {
   return DEMO_RATINGS[id];
 }
 
+function useWishlist(productId: number) {
+  const key = 'wishlist';
+  const getList = (): number[] => {
+    try { return JSON.parse(localStorage.getItem(key) || '[]'); } catch { return []; }
+  };
+  const [liked, setLiked] = React.useState(() => getList().includes(productId));
+
+  const toggle = (e: React.MouseEvent) => {
+    e.preventDefault();
+    const list = getList();
+    const updated = liked ? list.filter(id => id !== productId) : [...list, productId];
+    localStorage.setItem(key, JSON.stringify(updated));
+    setLiked(!liked);
+    window.dispatchEvent(new Event('wishlist-updated'));
+  };
+  return { liked, toggle };
+}
+
 function StarRating({ score }: { score: number }) {
   return (
     <div className="flex items-center gap-1">
       <div className="flex">
         {[1, 2, 3, 4, 5].map(i => (
-          <Star
-            key={i}
-            className="w-3 h-3"
+          <Star key={i} className="w-3 h-3"
             fill={i <= Math.round(score) ? 'currentColor' : 'none'}
             strokeWidth={1.5}
             style={{ color: i <= Math.round(score) ? '#f97316' : '#d1d5db' }}
@@ -44,25 +59,23 @@ function StarRating({ score }: { score: number }) {
   );
 }
 
-export function ProductCard({ product, showDiscount }: ProductCardProps) {
+export function ProductCard({ product }: ProductCardProps) {
   const { t, tField } = useTranslation();
   const { triggerAnimation } = useCartAnimation();
   const { setAuthModalOpen } = useAppStore();
   const { toast } = useToast();
+  const { liked, toggle } = useWishlist(product.id);
 
   const token = typeof window !== 'undefined' ? localStorage.getItem('auth_token') : null;
   const addToCartMutation = useAddToCart();
 
   const handleAdd = (e: React.MouseEvent) => {
     e.preventDefault();
-    if (!token) {
-      setAuthModalOpen(true);
-      return;
-    }
+    if (!token) { setAuthModalOpen(true); return; }
     const imgUrl = product.images[0] || "https://picsum.photos/400";
     triggerAnimation(e, imgUrl);
     addToCartMutation.mutate({ data: { productId: product.id, quantity: 1 } }, {
-      onSuccess: () => toast({ title: "Savatga qo'shildi", description: tField(product, 'name') })
+      onSuccess: () => toast({ title: "Savatga qo'shildi ✓", description: tField(product, 'name') })
     });
   };
 
@@ -71,23 +84,31 @@ export function ProductCard({ product, showDiscount }: ProductCardProps) {
     : null;
 
   const rating = getDemoRating(product.id);
-
-  const discountedPrice = showDiscount ? Math.round(product.price * 0.85) : null;
+  const hasDiscount = product.originalPrice && product.originalPrice > product.price;
+  const discountPct = hasDiscount
+    ? Math.round((1 - product.price / product.originalPrice!) * 100)
+    : null;
 
   return (
     <Link href={`/products/${product.id}`}>
       <div className="group flex flex-col h-full bg-card rounded-2xl border border-border/60 shadow-sm hover-card-effect cursor-pointer">
         <div className="relative overflow-hidden rounded-t-2xl bg-secondary/40 flex items-center justify-center p-4" style={{ aspectRatio: '1/1' }}>
           {product.installmentAvailable && (
-            <span className="absolute top-2 left-2 z-10 bg-primary/90 text-primary-foreground text-[10px] font-bold px-2 py-0.5 rounded-full backdrop-blur-sm">
+            <span className="absolute top-2 left-2 z-10 bg-primary/90 text-primary-foreground text-[10px] font-bold px-2 py-0.5 rounded-full">
               0-0-12
             </span>
           )}
-          {showDiscount && (
-            <span className="absolute top-2 right-2 z-10 bg-accent text-accent-foreground text-[10px] font-bold px-2 py-0.5 rounded-full">
-              -15%
+          {discountPct && (
+            <span className="absolute top-2 right-10 z-10 bg-accent text-white text-[10px] font-bold px-2 py-0.5 rounded-full">
+              -{discountPct}%
             </span>
           )}
+          <button
+            onClick={toggle}
+            className="absolute top-1.5 right-1.5 z-10 w-7 h-7 rounded-full bg-background/80 backdrop-blur-sm flex items-center justify-center hover:scale-110 transition-transform"
+          >
+            <Heart className={`w-3.5 h-3.5 transition-colors ${liked ? 'fill-red-500 text-red-500' : 'text-muted-foreground'}`} />
+          </button>
           <img
             src={product.images[0] || `https://picsum.photos/seed/${product.id}/400`}
             alt={tField(product, 'name')}
@@ -116,11 +137,11 @@ export function ProductCard({ product, showDiscount }: ProductCardProps) {
             <div className="flex items-center justify-between gap-2">
               <div>
                 <div className="text-base font-display font-bold text-foreground leading-none">
-                  {formatPrice(discountedPrice ?? product.price)}
+                  {formatPrice(product.price)}
                 </div>
-                {discountedPrice && (
+                {hasDiscount && (
                   <div className="text-xs text-muted-foreground line-through leading-none mt-0.5">
-                    {formatPrice(product.price)}
+                    {formatPrice(product.originalPrice!)}
                   </div>
                 )}
               </div>

@@ -1,7 +1,7 @@
 import { Router, type IRouter } from "express";
 import { db } from "@workspace/db";
 import { productsTable, categoriesTable } from "@workspace/db";
-import { eq, and, ilike, or, sql, desc } from "drizzle-orm";
+import { eq, and, ilike, or, sql, desc, asc, gte, lte } from "drizzle-orm";
 import { requireAdmin } from "../middlewares/auth.js";
 
 const router: IRouter = Router();
@@ -10,6 +10,7 @@ function formatProduct(p: any, cat?: any) {
   return {
     ...p,
     price: Number(p.price),
+    originalPrice: p.originalPrice ? Number(p.originalPrice) : null,
     installmentRate: p.installmentRate ? Number(p.installmentRate) : null,
     images: JSON.parse(p.images || "[]"),
     category: cat || null,
@@ -18,23 +19,29 @@ function formatProduct(p: any, cat?: any) {
 
 router.get("/", async (req, res) => {
   try {
-    const { categoryId, search, page = "1", limit = "12" } = req.query;
+    const { categoryId, search, page = "1", limit = "12", featured, sort, minPrice, maxPrice } = req.query;
     const offset = (Number(page) - 1) * Number(limit);
 
-    let query = db.select({
-      product: productsTable,
-      category: categoriesTable
-    }).from(productsTable).leftJoin(categoriesTable, eq(productsTable.categoryId, categoriesTable.id));
-
-    const { featured } = req.query;
-    const conditions = [];
+    const conditions: any[] = [];
     if (categoryId) conditions.push(eq(productsTable.categoryId, Number(categoryId)));
     if (featured === "true") conditions.push(eq(productsTable.featured, true));
+    if (minPrice) conditions.push(gte(productsTable.price, String(minPrice)));
+    if (maxPrice) conditions.push(lte(productsTable.price, String(maxPrice)));
     if (search) conditions.push(or(
       ilike(productsTable.nameUz, `%${search}%`),
       ilike(productsTable.nameRu, `%${search}%`),
       ilike(productsTable.nameEn, `%${search}%`),
     )!);
+
+    let orderBy: any;
+    if (sort === "price_asc") orderBy = asc(productsTable.price);
+    else if (sort === "price_desc") orderBy = desc(productsTable.price);
+    else if (sort === "newest") orderBy = desc(productsTable.createdAt);
+    else orderBy = desc(productsTable.featured);
+
+    const baseQuery = db.select({ product: productsTable, category: categoriesTable })
+      .from(productsTable)
+      .leftJoin(categoriesTable, eq(productsTable.categoryId, categoriesTable.id));
 
     const countQuery = db.select({ count: sql<number>`count(*)` }).from(productsTable);
     const [totalRow] = conditions.length
@@ -42,8 +49,8 @@ router.get("/", async (req, res) => {
       : await countQuery;
 
     const rows = conditions.length
-      ? await query.where(and(...conditions)).limit(Number(limit)).offset(offset)
-      : await query.limit(Number(limit)).offset(offset);
+      ? await baseQuery.where(and(...conditions)).orderBy(orderBy).limit(Number(limit)).offset(offset)
+      : await baseQuery.orderBy(orderBy).limit(Number(limit)).offset(offset);
 
     res.json({
       products: rows.map(r => formatProduct(r.product, r.category)),

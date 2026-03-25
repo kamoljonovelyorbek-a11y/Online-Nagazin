@@ -8,6 +8,9 @@ import Home from "@/pages/Home";
 import Products from "@/pages/Products";
 import ProductDetail from "@/pages/ProductDetail";
 import Checkout from "@/pages/Checkout";
+import Profile from "@/pages/Profile";
+import Orders from "@/pages/Orders";
+import Wishlist from "@/pages/Wishlist";
 import AdminLayout from "@/pages/admin/AdminLayout";
 import Dashboard from "@/pages/admin/Dashboard";
 import AdminProducts from "@/pages/admin/Products";
@@ -69,6 +72,15 @@ function Router() {
       </Route>
       <Route path="/checkout">
         <PublicLayout><Checkout /></PublicLayout>
+      </Route>
+      <Route path="/profile">
+        <PublicLayout><Profile /></PublicLayout>
+      </Route>
+      <Route path="/orders">
+        <PublicLayout><Orders /></PublicLayout>
+      </Route>
+      <Route path="/wishlist">
+        <PublicLayout><Wishlist /></PublicLayout>
       </Route>
 
       <Route>
